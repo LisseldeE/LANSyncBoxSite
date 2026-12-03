@@ -6,10 +6,14 @@
     <title>LANSyncBox · 局域网文件实时同步工具</title>
     <meta name="description" content="LANSyncBox 是一款跨平台、专为局域网设计的文件实时同步工具。">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="assets/css/style.css?v=26.11.27.1">
+    <link rel="stylesheet" href="assets/css/style.css?v=26.12.03.1">
     <script>
-        // 单文件语言入口：?lang= > localStorage > 浏览器语言。
-        // 只登记语言，不改地址栏、不做任何跳转 —— 一次请求直接出界面。
+        document.documentElement.classList.add('js');
+        window.setTimeout(function () {
+            if (!document.documentElement.hasAttribute('data-reveal-ready')) {
+                document.documentElement.classList.remove('js');
+            }
+        }, 2500);
         (function () {
             var m = (window.location.search || '').match(/[?&]lang=(zh-cn|en)(?:&|$)/i);
             var lang = m ? m[1].toLowerCase() : '';
@@ -22,11 +26,9 @@
         })();
     </script>
     <noscript><style>
-        /* 脚本不可用时加载层无法自行淡出，直接隐藏，避免整页被盖住（fail-open） */
         .page-loader { display: none !important; }
     </style></noscript>
     <style>
-        /* ---------- 页面加载动画（自作者主页移植，配色改为本站） ---------- */
         .page-loader {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(180deg, #F1F8FB 0%, #E4F0F4 100%);
@@ -233,7 +235,7 @@
 
 <section class="screen" id="details">
     <div class="container split flip">
-        <div class="split-text">
+        <div class="split-text reveal">
             <h2 class="headline"><span data-i18n="pro.headline.pre">去中心化，</span><span class="accent" data-i18n="pro.headline.acc">没有主机也不停</span></h2>
             <ul class="blist">
                 <li data-i18n="pro.b1">对等网状同步，断谁都不停</li>
@@ -243,7 +245,7 @@
                 <li data-i18n="pro.b5">支持 macOS（Apple Silicon）</li>
             </ul>
         </div>
-        <div class="split-media">
+        <div class="split-media reveal" style="--d:.08s">
             <div class="shot is-bare">
                 <img src="assets/images/svg/sync-mesh.svg" alt="同步示意" data-i18n-alt="pro.diagram.alt">
             </div>
@@ -254,34 +256,34 @@
 <!-- ===== 第 5 屏 · 完整能力 ===== -->
 <section class="screen">
     <div class="container">
-        <h2 class="headline" style="margin-bottom:34px" data-i18n="tiles.headline">完整能力都在这里</h2>
+        <h2 class="headline reveal" style="margin-bottom:34px" data-i18n="tiles.headline">完整能力都在这里</h2>
         <div class="tiles">
-            <div class="tile">
+            <div class="tile reveal">
                 <div class="tile-ico">01</div>
                 <h3 data-i18n="tiles.t1.title">端昵称</h3>
                 <p data-i18n="tiles.t1.desc">可读昵称取代 IP</p>
             </div>
-            <div class="tile">
+            <div class="tile reveal">
                 <div class="tile-ico">02</div>
                 <h3 data-i18n="tiles.t2.title">屏幕顶部快捷添加</h3>
                 <p data-i18n="tiles.t2.desc">工具条一键添加，立即纳入同步</p>
             </div>
-            <div class="tile">
+            <div class="tile reveal">
                 <div class="tile-ico">03</div>
                 <h3 data-i18n="tiles.t4.title">私信</h3>
                 <p data-i18n="tiles.t4.desc">一对一文本与文件</p>
             </div>
-            <div class="tile">
+            <div class="tile reveal">
                 <div class="tile-ico">04</div>
                 <h3 data-i18n="tiles.t5.title">收集模式</h3>
                 <p data-i18n="tiles.t5.desc">多人汇总到一处</p>
             </div>
-            <div class="tile">
+            <div class="tile reveal">
                 <div class="tile-ico">05</div>
                 <h3 data-i18n="tiles.t6.title">去中心化</h3>
                 <p data-i18n="tiles.t6.desc">无主机也能互相同步</p>
             </div>
-            <div class="tile">
+            <div class="tile reveal">
                 <div class="tile-ico">06</div>
                 <h3 data-i18n="tiles.t7.title">投递</h3>
                 <p data-i18n="tiles.t7.desc">跨设备复制粘贴，不经中继</p>
@@ -289,14 +291,14 @@
         </div>
         <!-- 投递演示：紧接在 06 投递条目下方 -->
         <div class="demos" style="margin-top:44px">
-            <figure class="demo">
+            <figure class="demo reveal">
                 <img src="assets/images/svg/deliver-text.svg" alt="文本内容投递" data-i18n-alt="demos.d3.cap" loading="lazy">
                 <figcaption>
                     <b data-i18n="demos.d3.cap">文本内容投递</b>
                     <span data-i18n="demos.d3.desc">把选中的文本投递给房间内其他设备，跨设备粘贴即用。</span>
                 </figcaption>
             </figure>
-            <figure class="demo">
+            <figure class="demo reveal">
                 <img src="assets/images/svg/deliver-file.svg" alt="文件内容投递" data-i18n-alt="demos.d4.cap" loading="lazy">
                 <figcaption>
                     <b data-i18n="demos.d4.cap">文件内容投递</b>
@@ -307,12 +309,12 @@
 
         <!-- 第 07 项 · Web UI 手机访问：文案在左、手机截图在右，两端与上方两列演示图对齐 -->
         <div class="webui">
-            <div class="webui-text tile">
+            <div class="webui-text tile reveal">
                 <div class="tile-ico">07 · <span data-i18n="webui.kicker">Web UI</span></div>
                 <h3 data-i18n="webui.title">手机访问，快捷管理</h3>
                 <p data-i18n="webui.desc">同一局域网内，手机浏览器扫码即可访问房间，无需安装客户端；支持上传/下载/修改，操作会同步至房间内。</p>
             </div>
-            <div class="webui-media">
+            <div class="webui-media reveal" style="--d:.08s">
                 <div class="shot webui-shot">
                     <img src="assets/images/webp/webui.webp" width="780" height="1688" loading="lazy" decoding="async"
                          alt="手机浏览器访问房间文件" data-i18n-alt="webui.alt">
@@ -325,24 +327,24 @@
 <!-- ===== 使用场景：去框、去行间线，靠留白分行 ===== -->
 <section class="screen">
     <div class="container">
-        <div class="sec-head">
+        <div class="sec-head reveal">
             <p class="kicker" data-i18n="cases.kicker">使用场景</p>
             <h2 class="headline" data-i18n="cases.headline">同一个局域网，就有很多用得上的地方</h2>
         </div>
         <div class="scene-list">
-            <div class="scene-row">
+            <div class="scene-row reveal">
                 <b data-i18n="cases.s1.label">家庭</b>
                 <p data-i18n="cases.s1.desc">把照片、文档加进同步，家里几台电脑随时都是最新版。</p>
             </div>
-            <div class="scene-row">
+            <div class="scene-row reveal">
                 <b data-i18n="cases.s2.label">小团队</b>
                 <p data-i18n="cases.s2.desc">把项目资料加进同步，谁的改动其余人立刻同步到位。</p>
             </div>
-            <div class="scene-row">
+            <div class="scene-row reveal">
                 <b data-i18n="cases.s3.label">开发机</b>
                 <p data-i18n="cases.s3.desc">配置、脚本、构建产物在多台机器间流转，不必手动搬运。</p>
             </div>
-            <div class="scene-row">
+            <div class="scene-row reveal">
                 <b data-i18n="cases.s4.label">无网现场</b>
                 <p data-i18n="cases.s4.desc">展会、内网、机房等没有外网的场合，只要在同一局域网内就能同步。</p>
             </div>
@@ -353,28 +355,28 @@
 <!-- ===== 常见问题：去外框，仅通栏细线分行 ===== -->
 <section class="screen">
     <div class="container">
-        <div class="sec-head">
+        <div class="sec-head reveal">
             <p class="kicker" data-i18n="faq.kicker">常见问题</p>
             <h2 class="headline" data-i18n="faq.headline">装上之前，你可能想问的</h2>
         </div>
         <div class="faq">
-            <details>
+            <details class="reveal">
                 <summary data-i18n="faq.q1">需要联网注册账号吗？</summary>
                 <div class="ans" data-i18n="faq.a1">都不需要。只要设备连在同一个局域网内（同一路由器下的 Wi-Fi 或有线网络）即可同步；下载安装后直接使用，没有账号体系，也无需手机号或邮箱。</div>
             </details>
-            <details>
+            <details class="reveal">
                 <summary data-i18n="faq.q3">我的文件会经过你们的服务器吗？</summary>
                 <div class="ans" data-i18n="faq.a3">不会。数据全程在局域网内点对点传输，我们不运营任何中转服务器，也不采集文件内容。</div>
             </details>
-            <details>
+            <details class="reveal">
                 <summary data-i18n="faq.q5">需要如何使用？</summary>
                 <div class="ans" data-i18n="faq.a5">在任意一台设备上创建房间，并保证房间内至少有一台设备在线；其余设备通过「加入房间」进入即可，房间号支持自动扫描，密码可选。</div>
             </details>
-            <details>
+            <details class="reveal">
                 <summary data-i18n="faq.q7">搜不到房间怎么办？</summary>
                 <div class="ans" data-i18n="faq.a7">先确认所有设备都连在同一个局域网内，并保证房间内至少有一台设备在线；若仍搜不到，再检查路由器是否开启了 AP 隔离、系统防火墙是否拦截了应用，或端口是否被占用。</div>
             </details>
-            <details>
+            <details class="reveal">
                 <summary data-i18n="faq.q6">完全免费吗？</summary>
                 <div class="ans" data-i18n="faq.a6">是。GNU GPL v3.0 开源，无广告、无内购；代码可在 GitHub 上自行审计，后续也没有收费打算。</div>
             </details>
@@ -385,13 +387,13 @@
 <!-- ===== 反馈 · 双渠道 ===== -->
 <section class="screen" id="feedback">
     <div class="container">
-        <div class="sec-head">
+        <div class="sec-head reveal">
             <p class="kicker" data-i18n="feedback.kicker">反馈</p>
             <h2 class="headline" data-i18n="feedback.headline">有问题或想法？告诉我们</h2>
             <p class="sub" data-i18n="feedback.sub">任选一种方式，我们都会认真看。</p>
         </div>
         <div class="fb-cards">
-            <a class="fb-card" href="https://github.com/LisseldeE/LANSyncBox/issues" target="_blank" rel="noopener">
+            <a class="fb-card reveal" href="https://github.com/LisseldeE/LANSyncBox/issues" target="_blank" rel="noopener">
                 <div class="fb-card-ico fb-card-ico-github" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 .5C5.73.5.67 5.56.67 11.83c0 4.99 3.24 9.22 7.74 10.71.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.15.68-3.81-1.34-3.81-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.51-2.51-.28-5.16-1.25-5.16-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.7 10.7 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.66 5.29-5.18 5.57.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.66.79.55 4.49-1.5 7.73-5.73 7.73-10.71C23.33 5.56 18.27.5 12 .5Z"/></svg>
                 </div>
@@ -401,7 +403,7 @@
                     <span class="fb-card-btn" data-i18n="feedback.gh.btn">打开 Issues →</span>
                 </div>
             </a>
-            <div class="fb-card">
+            <div class="fb-card reveal" style="--d:.07s">
                 <div class="fb-card-ico fb-card-ico-qq" aria-hidden="true">
                     <img src="assets/images/icon/lansyncbox.png" alt="" width="30" height="30" class="fb-card-ico-img">
                 </div>
@@ -418,7 +420,7 @@
                     </div>
                 </div>
             </div>
-            <div class="fb-card">
+            <div class="fb-card reveal" style="--d:.14s">
                 <div class="fb-card-ico fb-card-ico-mail" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
                 </div>
@@ -442,7 +444,7 @@
 <!-- ===== 收尾 · 单行横带 ===== -->
 <section class="outro">
     <div class="container">
-        <div class="band">
+        <div class="band reveal">
             <div class="txt">
                 <h2 data-i18n="outro.headline">文件流动还可以如此简单</h2>
                 <p data-i18n="outro.sub">无需公网 · 无需服务器 · 无需注册</p>
@@ -508,7 +510,7 @@
 
 <div class="dots" id="dots"></div>
 
-<script src="assets/js/i18n.js?v=26.11.27.1"></script>
-<script src="assets/js/main.js?v=26.11.16.1"></script>
+<script src="assets/js/i18n.js?v=26.12.03.1"></script>
+<script src="assets/js/main.js?v=26.12.03.1"></script>
 </body>
 </html>

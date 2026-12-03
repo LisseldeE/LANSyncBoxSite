@@ -36,6 +36,7 @@
 * { box-sizing: border-box; }
 
 html {
+    background: var(--bg-top);   /* 移动端下拉越界时不露白 */
     scroll-behavior: smooth;
     /* 本项目不启用 CSS 吸附：整屏吸附会连带把详情区与页脚吸住，
        导致内容滚不到，故一律使用普通滚动 */
@@ -50,8 +51,7 @@ body {
     font-family: var(--font);
     font-size: 16px;
     line-height: 1.8;
-    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
-    background-attachment: fixed;
+    background: var(--bg-top);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -634,7 +634,7 @@ body.i18n-switching [data-i18n] { opacity: .16; }
 /* Microsoft Store 官方徽章（保持官方比例，勿拉伸） */
 .dl-store { display: inline-flex; text-decoration: none; transition: opacity .18s ease; }
 .dl-store:hover { opacity: .82; }
-.dl-ms-badge { height: 38px; width: auto; display: block; }
+.dl-ms-badge { height: 38px; width: auto; max-width: 166px; display: block; }
 
 /* ---------- 反馈 · 三渠道 ---------- */
 .fb-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -979,4 +979,45 @@ body.page-policy main > .screen { flex: 1; padding: 44px 0; }
     .faq .ans,
     .tile-ico,
     .tile h3 { transition: none; }
+}
+
+/* ---------- 滚动逐层出现（仅首页使用） ----------
+   .js 由 <head> 内联脚本挂上：脚本不可用时选择器不匹配，内容照常可见（fail-open）。
+   只改 opacity / transform，不引入 filter 或尺寸动画，避免滚动时重绘。 */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s cubic-bezier(.2, .7, .3, 1),
+                transform .7s cubic-bezier(.2, .7, .3, 1);
+    transition-delay: var(--d, 0s);
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* 反馈卡自身有边框/底色的 hover 过渡，上面的 transition 简写会把它盖掉，这里补回 */
+.js .fb-card.reveal {
+    transition: opacity .7s cubic-bezier(.2, .7, .3, 1),
+                transform .7s cubic-bezier(.2, .7, .3, 1),
+                border-color .25s ease, background-color .25s ease;
+}
+
+/* 同组元素依次出现：每项错开 50–80ms，避免整块一起冒出来 */
+.tiles .tile.reveal:nth-child(2) { --d: .05s; }
+.tiles .tile.reveal:nth-child(3) { --d: .10s; }
+.tiles .tile.reveal:nth-child(4) { --d: .15s; }
+.tiles .tile.reveal:nth-child(5) { --d: .20s; }
+.tiles .tile.reveal:nth-child(6) { --d: .25s; }
+
+.demos .demo.reveal:nth-child(2) { --d: .08s; }
+
+.scene-list .scene-row.reveal:nth-child(2) { --d: .06s; }
+.scene-list .scene-row.reveal:nth-child(3) { --d: .12s; }
+.scene-list .scene-row.reveal:nth-child(4) { --d: .18s; }
+
+.faq details.reveal:nth-child(2) { --d: .05s; }
+.faq details.reveal:nth-child(3) { --d: .10s; }
+.faq details.reveal:nth-child(4) { --d: .15s; }
+.faq details.reveal:nth-child(5) { --d: .20s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
 }

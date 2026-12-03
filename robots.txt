@@ -3,4 +3,5 @@ Allow: /
 
 Disallow: /announcement/
 Disallow: /version/
+Disallow: /festival/
 Disallow: /thanks.html

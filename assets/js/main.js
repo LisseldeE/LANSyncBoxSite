@@ -45,6 +45,7 @@
         initDots();
         initScrollHint();
         initHeroTitle();
+        initReveal();
         initLangSwitcher();
         initDownload();
         initFaq();
@@ -52,6 +53,32 @@
         initDemoShimmer();
         initFeedbackCopy();
         initDownloadStats();
+    }
+
+    // ---- 滚动逐层出现：元素进入视口后淡入 + 上移，只触发一次 ----
+    //      只动 opacity / transform；用户要求减少动效时不隐藏，直接显示
+    function initReveal() {
+        var items = document.querySelectorAll('.reveal');
+        if (!items.length) return;
+
+        // 标记已接管：<head> 里的兜底定时器据此不再撤销 .js
+        document.documentElement.setAttribute('data-reveal-ready', '');
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!('IntersectionObserver' in window) || reduce) {
+            Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
+            return;
+        }
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);   // 出现后不再重复
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+
+        Array.prototype.forEach.call(items, function (el) { io.observe(el); });
     }
 
     // ---- 下载点击统计：只记平台、版本、语言，不涉及用户个人信息 ----
