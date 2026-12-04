@@ -94,6 +94,49 @@ p { margin: 0; }
     will-change: transform, width;
 }
 
+/* 文档入口：跨站跳转，与翻页标签区分。
+   材质沿用语言切换控件（浅底 + 细描边 + 内阴影），不做白底悬浮按钮 */
+.nav-aux {
+    display: flex; align-items: center; gap: 12px;
+    margin-left: 0; flex: 0 0 auto;
+}
+.nav-aux .lang { margin-left: 0; }
+.nav-doc {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 38px; padding: 0 14px;
+    background: var(--bg-top);
+    border: 1px solid var(--line); border-radius: 999px;
+    box-shadow: inset 0 1px 3px rgba(44, 62, 80, .07);
+    color: var(--sub); font-size: 12.5px; font-weight: 700;
+    letter-spacing: .02em;
+    text-decoration: none;
+    transition: color .2s ease, background .2s ease, border-color .2s ease,
+                box-shadow .2s ease, transform .18s ease;
+}
+.nav-doc svg {
+    color: var(--faint);
+    transition: color .2s ease, transform .2s ease;
+}
+.nav-doc:hover {
+    color: var(--accent-dark);
+    background: var(--white);
+    border-color: rgba(23, 162, 184, .45);
+    box-shadow: inset 0 1px 2px rgba(23, 162, 184, .06),
+                0 6px 16px rgba(23, 162, 184, .14);
+    transform: translateY(-1px);
+}
+.nav-doc:hover svg {
+    color: var(--accent);
+    transform: translate(1px, -1px);
+}
+.nav-doc:active { transform: translateY(0); }
+.nav-doc:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    .nav-doc,
+    .nav-doc svg { transition: none; }
+}
+
 /* ---------- 语言切换：中 / EN 双段滑块 ---------- */
 .lang {
     --opt-w: 44px;
@@ -913,6 +956,9 @@ body.page-policy main > .screen { flex: 1; padding: 44px 0; }
     .brand img { width: 26px; height: 26px; }
     .tabs { gap: 0; }
     .tab { padding: 7px 8px; font-size: 13px; }
+    .nav-doc { padding: 0 11px; font-size: 12px; }
+    .nav-aux { gap: 8px; margin-left: 0; }
+    .nav-aux .lang { margin-left: 0; }
     .lang { margin-left: 2px; --opt-w: 36px; }
 
     /* 首屏：下调字号下限，避免 LANSyncBox 横向溢出 */

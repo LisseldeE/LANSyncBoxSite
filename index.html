@@ -6,7 +6,7 @@
     <title>LANSyncBox · 局域网文件实时同步工具</title>
     <meta name="description" content="LANSyncBox 是一款跨平台、专为局域网设计的文件实时同步工具。">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="assets/css/style.css?v=26.12.03.1">
+    <link rel="stylesheet" href="assets/css/style.css?v=26.12.04.1">
     <script>
         document.documentElement.classList.add('js');
         window.setTimeout(function () {
@@ -121,10 +121,16 @@
             <a class="tab" href="#details" data-i18n="nav.details" data-nav="details">详情</a>
             <a class="tab" href="#feedback" data-i18n="nav.feedback" data-nav="feedback">反馈</a>
         </div>
-        <div class="lang" data-active="zh-cn" role="group" aria-label="语言 / Language">
-            <span class="lang-slider" aria-hidden="true"></span>
-            <button class="lang-option" type="button" data-lang="zh-cn" aria-pressed="false">中</button>
-            <button class="lang-option" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <div class="nav-aux">
+            <a class="nav-doc" href="https://docs.lansyncbox.com" target="_blank" rel="noopener">
+                <span data-i18n="nav.docs">文档</span>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <div class="lang" data-active="zh-cn" role="group" aria-label="语言 / Language">
+                <span class="lang-slider" aria-hidden="true"></span>
+                <button class="lang-option" type="button" data-lang="zh-cn" aria-pressed="false">中</button>
+                <button class="lang-option" type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
         </div>
     </div>
 </nav>
@@ -476,7 +482,7 @@
             <div>
                 <h4 data-i18n="footer.col.docs">文档</h4>
                 <ul>
-                    <li><a href="https://github.com/LisseldeE/LANSyncBox/wiki" target="_blank" rel="noopener" data-i18n="footer.link.wiki">Wiki 文档</a></li>
+                    <li><a href="https://docs.lansyncbox.com" target="_blank" rel="noopener" data-i18n="footer.link.wiki">使用文档</a></li>
                     <li><a href="https://github.com/LisseldeE/LANSyncBox/releases" target="_blank" rel="noopener" data-i18n="footer.link.changelog">更新历史</a></li>
                 </ul>
             </div>
@@ -510,7 +516,7 @@
 
 <div class="dots" id="dots"></div>
 
-<script src="assets/js/i18n.js?v=26.12.03.1"></script>
+<script src="assets/js/i18n.js?v=26.12.04.1"></script>
 <script src="assets/js/main.js?v=26.12.03.1"></script>
 </body>
 </html>
