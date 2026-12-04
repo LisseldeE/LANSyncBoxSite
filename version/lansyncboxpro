@@ -1,11 +1,9 @@
-R1.2.5.0
-# win_sha256:6119b30e4375a663858f71c07058d4143dce54ed9addb518b9a23d7928eddd3c
-# win_url_zh_CN:https://gitee.com/Lisselde_E/LANSyncBox/releases/download/main-R1.2.5.0/LANSyncBox_Setup.exe
-# win_url_en_US:https://github.com/LisseldeE/LANSyncBox/releases/download/main-R1.2.5.0/LANSyncBox_Setup.exe
+R1.2.6.0
+# win_sha256:c37b3019ccf6c59695ec58c0173aaf8968493a66788d77752c7ac6061e2066c4
+# win_url_zh_CN:https://gitee.com/Lisselde_E/LANSyncBox/releases/download/main-R1.2.6.0/LANSyncBox_Setup.exe
+# win_url_en_US:https://github.com/LisseldeE/LANSyncBox/releases/download/main-R1.2.6.0/LANSyncBox_Setup.exe
 # log
-- 此版本可兼容上版本同步逻辑
-- 新增 web UI 手机访问，支持手机查看与上传/下载/修改同步房间内文件
-- 优化设置页显示效果
-- 优化了同步界面的唤起速度
-- 修复同步中源不可用时同步卡死等待的问题
-- 修复 Windows 系统中出现任务栏程序白图标的问题
+- 新增节日装饰控件
+- 新增部分界面的帮助链接
+- 修复了 Linux 版本安装后程序无图标的错误
+- 此版本更新了隐私政策内容
