@@ -400,6 +400,16 @@ body.i18n-switching [data-i18n] { opacity: .16; }
 .hero-min { text-align: center; }
 .hero-min .title { font-size: clamp(56px, 10vw, 138px); letter-spacing: -.05em; margin-bottom: 26px; }
 .hero-min .tagline { max-width: 760px; margin: 0 auto 46px; font-size: clamp(17px, 2vw, 22px); }
+/* 下载按钮下方的一行小字：支持的三个平台，带平台图标；首屏整体居中，这里同样居中 */
+.hero-os {
+    list-style: none; margin: 24px 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px;
+    font-size: 12.5px; letter-spacing: .04em; color: var(--faint);
+}
+.hero-os li { display: inline-flex; align-items: center; gap: 7px; }
+.hero-os-ico { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
+.hero-os-ico img { display: block; width: 12px; height: auto; }
+.hero-os-ico svg { display: block; }
 .scroll-hint {
     position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%);
     color: var(--faint); font-size: 12.5px; letter-spacing: .12em;
@@ -434,6 +444,7 @@ body.i18n-switching [data-i18n] { opacity: .16; }
 }
 .hero-reveal .hero-min .container > *:nth-child(2) { animation-delay: 620ms; }
 .hero-reveal .hero-min .container > *:nth-child(3) { animation-delay: 760ms; }
+.hero-reveal .hero-min .container > *:nth-child(4) { animation-delay: 900ms; }
 /* 标题不参与整块上浮，改由 .ch 逐字入场 */
 .hero-split .ch { display: inline-block; }
 @keyframes heroChIn {
@@ -964,6 +975,7 @@ body.page-policy main > .screen { flex: 1; padding: 44px 0; }
     /* 首屏：下调字号下限，避免 LANSyncBox 横向溢出 */
     .hero-min .title { font-size: clamp(34px, 11vw, 56px); margin-bottom: 20px; }
     .hero-min .tagline { margin-bottom: 34px; }
+    .hero-os { margin-top: 18px; gap: 8px 18px; }
 
     /* 能力清单：改单列，靠行距分格 */
     .tiles { grid-template-columns: 1fr; row-gap: 26px; }
