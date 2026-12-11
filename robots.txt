@@ -5,3 +5,5 @@ Disallow: /announcement/
 Disallow: /version/
 Disallow: /festival/
 Disallow: /thanks.html
+Disallow: /terms.html
+Disallow: /privacy.html
