@@ -1,9 +1,7 @@
-R1.2.6.0
-# win_sha256:c37b3019ccf6c59695ec58c0173aaf8968493a66788d77752c7ac6061e2066c4
-# win_url_zh_CN:https://gitee.com/Lisselde_E/LANSyncBox/releases/download/main-R1.2.6.0/LANSyncBox_Setup.exe
-# win_url_en_US:https://github.com/LisseldeE/LANSyncBox/releases/download/main-R1.2.6.0/LANSyncBox_Setup.exe
+R1.2.7.0
+# win_sha256:34fe76b6550bc35922f86dfdad7cc5ee09dd2f0a1149c81c5484ef8781bfdf3a
+# win_url_zh_CN:https://gitee.com/Lisselde_E/LANSyncBox/releases/download/main-R1.2.7.0/LANSyncBox_Setup.exe
+# win_url_en_US:https://github.com/LisseldeE/LANSyncBox/releases/download/main-R1.2.7.0/LANSyncBox_Setup.exe
 # log
-- 新增节日装饰控件
-- 新增部分界面的帮助链接
-- 修复了 Linux 版本安装后程序无图标的错误
-- 此版本更新了隐私政策内容
+- 新增自定义设置同步缓存位置
+- 修复了偶现退出房间时缓存清理遗漏的问题
